@@ -27,9 +27,9 @@ const SERVICES = [
 
 const STATS = [
   { val:"15+",   label:"Years Active",   unit:"YRS" },
-  { val:"8-FIG", label:"ESL Revenue",    unit:"CAD" },
+  { val:"8-FIG", label:"Revenue Scaled",    unit:"CAD" },
   { val:"120",   label:"Team Built",     unit:"STAFF" },
-  { val:"20K",   label:"CDL Live Fans",  unit:"ATTEND" },
+  { val:"20K",   label:"Live Event Fans",  unit:"ATTEND" },
 ];
 
 // Mission log — achievements style
@@ -702,6 +702,9 @@ export default function KenSilvaV4() {
                 </div>
               ))}
             </div>
+            <a href="#contact" className="stats-prompt" style={{ display:"inline-flex", alignItems:"center", gap:6, marginTop:18, fontFamily:"monospace", fontSize:"0.62rem", letterSpacing:"0.1em", textTransform:"uppercase", color:C.accent, textDecoration:"none", borderBottom:`1px solid ${C.accent}55`, paddingBottom:2 }}>
+              › The brands behind these numbers — let's talk
+            </a>
           </div>
 
           {/* Headshot */}

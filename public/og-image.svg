@@ -120,13 +120,13 @@
   <!-- Card 3 -->
   <rect x="800" y="250" width="180" height="90" rx="6" fill="#0A1525" stroke="#1A2F4A" stroke-width="1"/>
   <rect x="800" y="250" width="180" height="2" rx="1" fill="#E8347A" opacity="0.6"/>
-  <text x="818" y="282" font-family="monospace" font-size="10" fill="#5A7090" letter-spacing="2">CDL FANS (LIVE)</text>
+  <text x="818" y="282" font-family="monospace" font-size="10" fill="#5A7090" letter-spacing="2">LIVE EVENT FANS</text>
   <text x="818" y="320" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#E8347A">20K</text>
 
   <!-- Card 4 -->
   <rect x="1000" y="250" width="180" height="90" rx="6" fill="#0A1525" stroke="#1A2F4A" stroke-width="1"/>
   <rect x="1000" y="250" width="180" height="2" rx="1" fill="#00FF88" opacity="0.6"/>
-  <text x="1018" y="282" font-family="monospace" font-size="10" fill="#5A7090" letter-spacing="2">ESL REVENUE</text>
+  <text x="1018" y="282" font-family="monospace" font-size="10" fill="#5A7090" letter-spacing="2">REVENUE SCALED</text>
   <text x="1018" y="320" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#00FF88">8-FIG</text>
 
   <!-- Status bar bottom right -->
