@@ -53,7 +53,7 @@ const MISSIONS = [
   {
     id:"M-003", status:"ACTIVE", xp:"8,000",
     title:"Bell Esports Challenge at Fan Expo Canada",
-    client:"Global Energy-Drink Brand × Fan Expo",
+    client:"Bell Canada × Fan Expo Canada",
     date:"2023–Present", badge:"🎯",
     detail:"Multi-year exclusive programming agreement with Canada's largest pop culture convention. 135,000+ annual attendees. $60,000 prize pool. Now in its 3rd consecutive year.",
     color:C.accent,
@@ -112,9 +112,9 @@ const SKILLS = [
 ];
 
 const CLIENTS = [
-  "Samsung","Bell Canada","MLSE","Sony Pictures",
-  "Activision Blizzard","Epic Games","Psyonix","NBA 2K",
-  "ESPN","OverActive Media","ggCircuit","WREC","Genesis Gaming",
+  "Activision Blizzard","Epic Games","Sony Pictures","NBA 2K",
+  "Samsung","MLSE","Bell Canada","OverActive Media",
+  "Psyonix","ggCircuit","WREC","Genesis Gaming",
 ];
 
 const CAREER = [
