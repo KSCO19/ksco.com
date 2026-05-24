@@ -67,10 +67,10 @@
   <rect x="0" y="628" width="1200" height="2" fill="url(#accentLine)"/>
 
   <!-- HUD top-left info -->
-  <text x="56" y="48" font-family="monospace" font-size="11" fill="#5A7090" letter-spacing="2">SYS // KSCO_V4.0 &nbsp;&nbsp; STATUS // ONLINE &nbsp;&nbsp; LOC // TORONTO_CA</text>
+  <text x="56" y="48" font-family="monospace" font-size="11" fill="#5A7090" letter-spacing="2">SYS // KSCO_V4.0 &#160;&#160; STATUS // ONLINE &#160;&#160; LOC // TORONTO_CA</text>
 
   <!-- HUD top-right -->
-  <text x="1144" y="48" font-family="monospace" font-size="11" fill="#5A7090" letter-spacing="2" text-anchor="end">BUILD // 2026.04 &nbsp;&nbsp; UPTIME // 15Y+</text>
+  <text x="1144" y="48" font-family="monospace" font-size="11" fill="#5A7090" letter-spacing="2" text-anchor="end">BUILD // 2026.04 &#160;&#160; UPTIME // 15Y+</text>
 
   <!-- Corner brackets top-left -->
   <path d="M40,72 L40,88 L56,88" stroke="#E8347A" stroke-width="2" fill="none" opacity="0.7"/>
@@ -130,7 +130,7 @@
   <text x="1018" y="320" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#00FF88">8-FIG</text>
 
   <!-- Status bar bottom right -->
-  <text x="1144" y="552" font-family="monospace" font-size="11" fill="#5A7090" letter-spacing="1" text-anchor="end">kensilvaco.com</text>
+  <text x="1144" y="552" font-family="monospace" font-size="11" fill="#5A7090" letter-spacing="1" text-anchor="end">kensilva.ca</text>
 
   <!-- Status dot -->
   <circle cx="820" cy="390" r="5" fill="#00FF88" opacity="0.8"/>
