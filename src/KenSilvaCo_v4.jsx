@@ -28,7 +28,7 @@ const SERVICES = [
 const STATS = [
   { val:"15+",   label:"Years Active",   unit:"YRS" },
   { val:"8-FIG", label:"ESL Revenue",    unit:"CAD" },
-  { val:"220",   label:"Team Built",     unit:"STAFF" },
+  { val:"120",   label:"Team Built",     unit:"STAFF" },
   { val:"20K",   label:"CDL Live Fans",  unit:"ATTEND" },
 ];
 
@@ -39,7 +39,7 @@ const MISSIONS = [
     title:"CDL World Finals — Waterloo Region",
     client:"WREC / Waterloo Regional Tourism Marketing Corp.",
     date:"Jul 2025", badge:"👑",
-    detail:"First CDL World Championship ever held outside the United States. 20,000 fans. $12–14M economic impact. Millions of global viewers. Ecosystem strategy began years before the announcement.",
+    detail:"First CDL World Championship ever held outside the United States. 20,000 fans. Millions of global viewers. Ecosystem strategy began years before the announcement.",
     color:C.accent,
   },
   {
@@ -47,7 +47,7 @@ const MISSIONS = [
     title:"Disguised Toast Creator Partnership",
     client:"Red Bull Canada",
     date:"2024", badge:"⚡",
-    detail:"Largest creator/YouTube partnership in Red Bull Canada gaming history. 3.79M+ subscribers. 1.5B channel views. Forbes 30 Under 30. Esports Personality of the Year.",
+    detail:"Marquee creator/YouTube partnership for Red Bull Canada gaming. 3.79M+ subscribers. 1.5B channel views. Forbes 30 Under 30. Esports Personality of the Year.",
     color:C.green,
   },
   {
@@ -63,7 +63,7 @@ const MISSIONS = [
     title:"ESL North America — Build from Zero",
     client:"Turtle Entertainment GmbH (ESL)",
     date:"2014–2016", badge:"🏆",
-    detail:"Scaled division from zero to 5 studios, 220 staff, and eight-figure revenue. $10M inaugural year in sales. 300+ licensed productions annually. Equity recognised at acquisition.",
+    detail:"Scaled division from zero to 5 studios, 120 staff, and eight-figure revenue. 300+ licensed productions annually.",
     color:C.green,
   },
   {
@@ -122,7 +122,7 @@ const CAREER = [
   { co:"Ken Silva Co.", role:"Founder & Managing Director", date:"2021–Present", note:"Samsung · ggCircuit · Genesis Gaming · WREC / CDL World Finals" },
   { co:"OverActive Media", role:"Director — OAM Live", date:"2019–2021", note:"Toronto Ultra · Toronto Defiant · Raptors Uprising GC · Leafs Gaming" },
   { co:"MXP (Founded)", role:"Founder", date:"2014–2019", note:"Acquired by OverActive Media · Red Bull · Epic · Psyonix · MLSE · Bell" },
-  { co:"ESL / Turtle Entertainment", role:"Operations Director, NA", date:"2014–2016", note:"Eight-figure revenue · 220 staff · IAB MIXX Gold Award" },
+  { co:"ESL / Turtle Entertainment", role:"Operations Director, NA", date:"2014–2016", note:"Eight-figure revenue · 120 staff · IAB MIXX Gold Award" },
   { co:"Genesis Gaming LLC", role:"Strategic Consultant", date:"2012–Present", note:"$7.65M economic impact · Oakland 2020 · Destinations Intl verified" },
 ];
 
