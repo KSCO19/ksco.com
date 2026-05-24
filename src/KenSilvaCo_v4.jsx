@@ -45,15 +45,15 @@ const MISSIONS = [
   {
     id:"M-002", status:"ACTIVE", xp:"9,500",
     title:"Disguised Toast Creator Partnership",
-    client:"Red Bull Canada",
+    client:"Global Energy-Drink Brand (Canada)",
     date:"2024", badge:"⚡",
-    detail:"Marquee creator/YouTube partnership for Red Bull Canada gaming. 3.79M+ subscribers. 1.5B channel views. Forbes 30 Under 30. Esports Personality of the Year.",
+    detail:"Marquee creator/YouTube partnership for a global energy-drink brand's Canadian gaming arm. 3.79M+ subscribers. 1.5B channel views. Forbes 30 Under 30. Esports Personality of the Year.",
     color:C.green,
   },
   {
     id:"M-003", status:"ACTIVE", xp:"8,000",
     title:"Bell Esports Challenge at Fan Expo Canada",
-    client:"Red Bull Canada × Fan Expo",
+    client:"Global Energy-Drink Brand × Fan Expo",
     date:"2023–Present", badge:"🎯",
     detail:"Multi-year exclusive programming agreement with Canada's largest pop culture convention. 135,000+ annual attendees. $60,000 prize pool. Now in its 3rd consecutive year.",
     color:C.accent,
@@ -112,16 +112,16 @@ const SKILLS = [
 ];
 
 const CLIENTS = [
-  "Red Bull","Samsung","Bell Canada","MLSE","Sony Pictures",
+  "Samsung","Bell Canada","MLSE","Sony Pictures",
   "Activision Blizzard","Epic Games","Psyonix","NBA 2K",
   "ESPN","OverActive Media","ggCircuit","WREC","Genesis Gaming",
 ];
 
 const CAREER = [
-  { co:"Red Bull Canada", role:"Game & Esports Manager", date:"2023–Present", note:"Disguised Toast signing · Fan Expo exclusive · Red Bull Home Ground" },
+  { co:"Global Energy-Drink Brand", role:"Game & Esports Manager", date:"2023–Present", note:"Disguised Toast signing · Fan Expo exclusive" },
   { co:"Ken Silva Co.", role:"Founder & Managing Director", date:"2021–Present", note:"Samsung · ggCircuit · Genesis Gaming · WREC / CDL World Finals" },
   { co:"OverActive Media", role:"Director — OAM Live", date:"2019–2021", note:"Toronto Ultra · Toronto Defiant · Raptors Uprising GC · Leafs Gaming" },
-  { co:"MXP (Founded)", role:"Founder", date:"2014–2019", note:"Acquired by OverActive Media · Red Bull · Epic · Psyonix · MLSE · Bell" },
+  { co:"MXP (Founded)", role:"Founder", date:"2014–2019", note:"Acquired by OverActive Media · Epic · Psyonix · MLSE · Bell" },
   { co:"ESL / Turtle Entertainment", role:"Operations Director, NA", date:"2014–2016", note:"Eight-figure revenue · 120 staff · IAB MIXX Gold Award" },
   { co:"Genesis Gaming LLC", role:"Strategic Consultant", date:"2012–Present", note:"$7.65M economic impact · Oakland 2020 · Destinations Intl verified" },
 ];
@@ -746,7 +746,7 @@ export default function KenSilvaV4() {
           <div className="grid-about">
             <FadeIn delay={0.1}>
               <p style={{ fontSize:"0.93rem", lineHeight:1.9, color:C.muted, fontWeight:300, marginBottom:16 }}>
-                I'm a senior gaming and esports executive currently serving as Game & Esports Manager at Red Bull Canada, and Founder of Ken Silva Co. — a boutique consultancy at the intersection of strategy, community, and authentic storytelling.
+                I'm a senior gaming and esports executive currently serving as Game & Esports Manager at a global energy-drink brand, and Founder of Ken Silva Co. — a boutique consultancy at the intersection of strategy, community, and authentic storytelling.
               </p>
               <p style={{ fontSize:"0.93rem", lineHeight:1.9, color:C.muted, fontWeight:300, marginBottom:16 }}>
                 My career spans building and selling MXP, serving as a long-term strategic consultant to Genesis Gaming, scaling ESL North America from zero to eight figures, directing three of Canada's flagship esports franchises at OverActive Media, and landing the first CDL World Championship ever held outside the United States.
@@ -841,7 +841,7 @@ export default function KenSilvaV4() {
             <div style={{ marginTop:40, paddingTop:32, borderTop:`1px solid ${C.rule}` }}>
               <HudLabel color={C.muted}>// INTELLECTUAL PROPERTIES DEVELOPED OR PRODUCED</HudLabel>
               <div style={{ display:"flex", flexWrap:"wrap", gap:7, marginTop:12 }}>
-                {["Toronto Ultra (CDL)","Toronto Defiant (OWL)","Raptors Uprising GC","Leafs Gaming League","Red Bull Battlegrounds","Red Bull Proving Grounds","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","HCT","Capcom Pro Tour NA LCQ","Genesis Gaming Series","ChaPPie Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
+                {["Toronto Ultra (CDL)","Toronto Defiant (OWL)","Raptors Uprising GC","Leafs Gaming League","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","HCT","Capcom Pro Tour NA LCQ","Genesis Gaming Series","ChaPPie Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
                   <span key={ip} className="hud-card" style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.75rem", color:C.muted, padding:"5px 10px", borderRadius:3 }}>{ip}</span>
                 ))}
               </div>
