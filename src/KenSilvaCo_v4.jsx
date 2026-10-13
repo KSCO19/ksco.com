@@ -92,10 +92,10 @@ const MISSIONS = [
   },
   {
     id:"M-008", status:"COMPLETED", xp:"5,500",
-    title:"CHAPPiE Challenge — IAB MIXX Gold Award",
+    title:"The Chappie Challenge — IAB MIXX Gold Award",
     client:"Sony Pictures Entertainment × ESL",
     date:"2015", badge:"🥇",
-    detail:"Produced in partnership with Sony Pictures Entertainment. Awarded an IAB MIXX Gold Award (with Twitch) for best-in-class branded content integration.",
+    detail:"Branded gaming campaign with Twitch and Sony Pictures Entertainment, run March 2015 — also the first-ever tournament for 2K's Evolve. Won Gold in the Games category at the 2015 IAB MIXX Awards (Advertising Week, New York).",
     color:C.green,
   },
   {
@@ -128,8 +128,8 @@ const CLIENTS = [
 const CAREER = [
   { co:"Global Energy-Drink Brand", role:"Game & Esports Manager", date:"2023–Present", note:"Disguised Toast signing · Fan Expo exclusive" },
   { co:"Ken Silva Co.", role:"Founder & Managing Director", date:"2021–Present", note:"Samsung · ggCircuit · Genesis Gaming · WREC / CDL Championship" },
-  { co:"OverActive Media", role:"Director — OAM Live", date:"2019–2021", note:"Toronto Ultra · Toronto Defiant · Raptors Uprising GC · Leafs Gaming" },
-  { co:"MediaXP", role:"Founder", date:"2014–2019", note:"Acquired by OverActive Media (2019) · Clients: NBA 2K League · Epic · Psyonix · MLSE · Bell" },
+  { co:"OverActive Media", role:"Director — OAM Live", date:"2019–2021", note:"Toronto Ultra · Toronto Defiant · Raptors Uprising GC · Leafs Gaming League" },
+  { co:"MediaXP", role:"Founder", date:"2015–2019", note:"Acquired by OverActive Media (2019) · Clients: NBA 2K League · Epic · Psyonix · MLSE · Bell" },
   { co:"ESL / Turtle Entertainment", role:"Operations Director, NA", date:"2014–2016", note:"Eight-figure revenue · 120 staff · IAB MIXX Gold Award" },
   { co:"Genesis Gaming LLC", role:"Strategic Consultant", date:"2012–Present", note:"$7.65M economic impact · Oakland 2020 · Destinations Intl verified" },
 ];
@@ -911,7 +911,7 @@ export default function KenSilvaV4() {
             <div style={{ marginTop:40, paddingTop:32, borderTop:`1px solid ${C.rule}` }}>
               <HudLabel color={C.muted}>// INTELLECTUAL PROPERTIES DEVELOPED OR PRODUCED</HudLabel>
               <div style={{ display:"flex", flexWrap:"wrap", gap:7, marginTop:12 }}>
-                {["Toronto Ultra (Call of Duty League)","Toronto Defiant (Overwatch League)","Raptors Uprising GC (NBA 2K League)","Leafs Gaming League","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","Hearthstone Championship Tour","Capcom Pro Tour NA Last Chance Qualifier","Genesis Gaming Series","CHAPPiE Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
+                {["Toronto Ultra (Call of Duty League)","Toronto Defiant (Overwatch League)","Raptors Uprising GC (NBA 2K League)","Leafs Gaming League","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","Hearthstone Championship Tour","Capcom Pro Tour NA Last Chance Qualifier","Genesis Gaming Series","The Chappie Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
                   <span key={ip} className="hud-card" style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.75rem", color:C.muted, padding:"5px 10px", borderRadius:3 }}>{ip}</span>
                 ))}
               </div>
