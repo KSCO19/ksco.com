@@ -87,7 +87,7 @@ const MISSIONS = [
     title:"Toronto Ultra $100K Warzone Holiday Feast",
     client:"OverActive Media Group",
     date:"Dec 2020", badge:"📡",
-    detail:"8-hour OAM Live production across two simultaneous livestreams — main gameplay and a YouTube leaderboard feed: 278K viewers, 21K peak concurrent, 2.2M hours watched. 30 creator trios, headlined by Gotaga, Vikkstar, Symfuhny, Swagg, and Aydan.",
+    detail:"8-hour OAM Live production across two simultaneous livestreams — main gameplay and a YouTube leaderboard feed: 278K unique viewers, 21K peak concurrent, 2.2M hours watched. 30 creator trios, headlined by Gotaga, Vikkstar, Symfuhny, Swagg, and Aydan.",
     color:C.accent,
   },
   {
