@@ -386,7 +386,7 @@ function MissionLogModal({ onClose }) {
         </div>
 
         <div style={{ textAlign:"center", padding:"24px 0 12px" }}>
-          <button onClick={onClose} className="ks-btn" style={{ background:C.accent, color:"#fff", padding:"12px 28px", borderRadius:2, fontSize:"0.75rem" }}>
+          <button onClick={onClose} className="ks-btn btn-3d" style={{ background:C.accent, color:"#fff", padding:"12px 28px", borderRadius:2, fontSize:"0.75rem" }}>
             [ CLOSE LOG ]
           </button>
         </div>
@@ -464,8 +464,8 @@ function ContactForm() {
           onBlur={e => e.target.style.borderColor=C.dim} />
       </div>
       <button type="submit" disabled={status === "sending"}
-        className="ks-btn"
-        style={{ background: status === "sending" ? C.dim : C.accent, color:"#fff", padding:"14px 28px", borderRadius:2, fontSize:"0.76rem", boxShadow: status === "sending" ? "none" : `0 4px 24px rgba(232,52,122,0.38)`, width:"100%", opacity: status === "sending" ? 0.7 : 1, transition:"all 0.2s" }}
+        className={status === "sending" ? "ks-btn" : "ks-btn btn-3d"}
+        style={{ background: status === "sending" ? C.dim : C.accent, color:"#fff", padding:"14px 28px", borderRadius:2, fontSize:"0.76rem", width:"100%", opacity: status === "sending" ? 0.7 : 1, transition:"all 0.2s" }}
         onMouseEnter={e => { if(status!=="sending") e.currentTarget.style.background=C.accentHover; }}
         onMouseLeave={e => { if(status!=="sending") e.currentTarget.style.background=C.accent; }}>
         {status === "sending" ? "[ TRANSMITTING... ]" : "[ SEND MESSAGE ] →"}
@@ -506,6 +506,32 @@ export default function KenSilvaV4() {
     fontLink.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap";
     document.head.appendChild(fontLink);
     window.addEventListener("scroll", () => setScrolled(window.scrollY > 40), { passive:true });
+  }, []);
+
+  // 3D tilt for any .tilt element — mouse only, skipped for reduced motion
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let active = null;
+    const reset = el => { el.classList.remove("tilting"); el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); };
+    const onMove = e => {
+      if (e.pointerType !== "mouse") return;
+      const el = e.target.closest?.(".tilt");
+      if (active && active !== el) { reset(active); active = null; }
+      if (!el) return;
+      active = el;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      const max = Number(el.dataset.tilt || 5);
+      el.classList.add("tilting");
+      el.style.setProperty("--ry", `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
+      el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+    };
+    const onLeave = () => { if (active) { reset(active); active = null; } };
+    document.addEventListener("pointermove", onMove, { passive:true });
+    document.addEventListener("pointerleave", onLeave);
+    return () => { document.removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); };
   }, []);
 
   useEffect(() => {
@@ -560,6 +586,38 @@ export default function KenSilvaV4() {
         .hud-card:hover::before{opacity:1;}
         .nav-link{font-family:monospace;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${C.muted};background:none;border:none;cursor:pointer;transition:color 0.15s;padding:4px 0;}
         .nav-link:hover{color:${C.accent};}
+
+        /* Depth — layered shadows give every card physical lift */
+        .hud-card{box-shadow:inset 0 1px 0 rgba(255,255,255,0.045), 0 1px 2px rgba(0,0,0,0.5), 0 14px 32px -14px rgba(0,0,0,0.75);}
+        .hud-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.07), 0 2px 4px rgba(0,0,0,0.5), 0 28px 56px -20px rgba(232,52,122,0.38);}
+
+        /* 3D tilt — cursor-driven via --rx/--ry/--mx/--my set in JS */
+        .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s, border-color 0.2s, background 0.2s;will-change:transform;}
+        .tilt.tilting{--lift:-4px;transition:transform 0.08s linear, box-shadow 0.3s, border-color 0.2s, background 0.2s;}
+        .tilt::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity 0.3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.07), transparent 45%);z-index:5;}
+        .tilt.tilting::after{opacity:1;}
+
+        /* Hero — receding perspective floor */
+        .hero-floor{position:absolute;left:-50%;right:-50%;bottom:-2px;height:62%;z-index:0;pointer-events:none;
+          background-image:linear-gradient(rgba(232,52,122,0.32) 1px, transparent 1px), linear-gradient(90deg, rgba(232,52,122,0.24) 1px, transparent 1px);
+          background-size:64px 64px;transform:perspective(700px) rotateX(58deg);transform-origin:50% 100%;
+          -webkit-mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,0.55) 40%, transparent 100%);mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,0.55) 40%, transparent 100%);
+          animation:floorScroll 7s linear infinite;}
+        @keyframes floorScroll{from{background-position:0 0}to{background-position:0 64px}}
+
+        /* Type depth */
+        .hero-h1{text-shadow:0 2px 0 rgba(0,0,0,0.45), 0 24px 48px rgba(0,0,0,0.6);}
+        .stat-val{text-shadow:0 0 22px rgba(232,52,122,0.45), 0 2px 0 rgba(0,0,0,0.5);}
+
+        /* Pressable primary buttons */
+        .btn-3d{box-shadow:0 4px 0 #9E1F52, 0 10px 28px rgba(232,52,122,0.38) !important;transform:translateY(0);}
+        .btn-3d:hover{transform:translateY(-1px);box-shadow:0 5px 0 #9E1F52, 0 14px 34px rgba(232,52,122,0.5) !important;}
+        .btn-3d:active{transform:translateY(3px);box-shadow:0 1px 0 #9E1F52, 0 4px 12px rgba(232,52,122,0.3) !important;}
+
+        @media (prefers-reduced-motion: reduce){
+          .tilt,.tilt.tilting{transform:none !important;}
+          .hero-floor{animation:none;}
+        }
 
         /* Responsive */
         .grid-hero{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,64px);align-items:center;}
@@ -647,9 +705,10 @@ export default function KenSilvaV4() {
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section id="hero" className="hero-section" style={{ minHeight:"100vh", display:"flex", alignItems:"center", position:"relative", overflow:"hidden", padding:"90px clamp(16px,4vw,52px) 52px" }}>
-        <div style={{ position:"absolute", inset:0, zIndex:0, pointerEvents:"none", backgroundImage:`linear-gradient(${C.rule} 1px, transparent 1px), linear-gradient(90deg, ${C.rule} 1px, transparent 1px)`, backgroundSize:"60px 60px" }} />
+        <div style={{ position:"absolute", inset:0, zIndex:0, pointerEvents:"none", backgroundImage:`linear-gradient(${C.rule} 1px, transparent 1px), linear-gradient(90deg, ${C.rule} 1px, transparent 1px)`, backgroundSize:"60px 60px", WebkitMaskImage:"linear-gradient(to bottom, #000 30%, transparent 75%)", maskImage:"linear-gradient(to bottom, #000 30%, transparent 75%)" }} />
         <div style={{ position:"absolute", inset:0, zIndex:0, pointerEvents:"none", background:`repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px)` }} />
         <div style={{ position:"absolute", right:"-10%", top:"5%", width:"50%", height:"90%", pointerEvents:"none", zIndex:0, background:`radial-gradient(ellipse at 70% 40%, rgba(232,52,122,0.09) 0%, transparent 65%)` }} />
+        <div className="hero-floor" />
 
         {/* HUD corners — hidden on mobile */}
         {/* Bottom-right: build info */}
@@ -675,7 +734,7 @@ export default function KenSilvaV4() {
             {/* Zelda quote */}
             <div className="hero-headline" style={{ marginBottom:16 }}>
               <div style={{ fontFamily:"monospace", fontSize:"0.56rem", color:C.muted, letterSpacing:"0.2em", textTransform:"uppercase", marginBottom:8 }}>// PRIMARY DIRECTIVE</div>
-              <h1 style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(2.4rem,6.5vw,5rem)", lineHeight:1.0, letterSpacing:"-0.02em", color:C.white, marginBottom:6 }}>
+              <h1 className="hero-h1" style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(2.4rem,6.5vw,5rem)", lineHeight:1.0, letterSpacing:"-0.02em", color:C.white, marginBottom:6 }}>
                 “It’s dangerous<br />
                 to go alone!<br />
                 <em style={{ fontStyle:"italic", color:C.accent }}>Take this.”</em>
@@ -688,7 +747,7 @@ export default function KenSilvaV4() {
             </p>
 
             <div className="cta-row">
-              <button className="ks-btn" onClick={() => setShowMissions(true)} style={{ background:C.accent, color:"#fff", padding:"13px 26px", borderRadius:2, boxShadow:`0 4px 22px rgba(232,52,122,0.35)`, fontSize:"0.76rem" }}
+              <button className="ks-btn btn-3d" onClick={() => setShowMissions(true)} style={{ background:C.accent, color:"#fff", padding:"13px 26px", borderRadius:2, fontSize:"0.76rem" }}
                 onMouseEnter={e => e.currentTarget.style.background=C.accentHover}
                 onMouseLeave={e => e.currentTarget.style.background=C.accent}>
                 [ VIEW MISSION LOG ] →
@@ -704,7 +763,7 @@ export default function KenSilvaV4() {
             <div className="stats-row" style={{ marginTop:44, paddingTop:28, borderTop:`1px solid ${C.rule}` }}>
               {STATS.map(s => (
                 <div key={s.label}>
-                  <div style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(1.3rem,3vw,1.9rem)", color:C.accent, lineHeight:1 }}>{s.val}</div>
+                  <div className="stat-val" style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(1.3rem,3vw,1.9rem)", color:C.accent, lineHeight:1 }}>{s.val}</div>
                   <div style={{ fontFamily:"monospace", fontSize:"0.52rem", fontWeight:700, letterSpacing:"0.18em", textTransform:"uppercase", color:C.muted, marginTop:3 }}>{s.unit}</div>
                   <div style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.7rem", color:`${C.muted}88`, marginTop:1 }}>{s.label}</div>
                 </div>
@@ -717,7 +776,7 @@ export default function KenSilvaV4() {
 
           {/* Headshot */}
           <div className="hero-img" style={{ flexShrink:0, width:"clamp(190px,24vw,320px)" }}>
-            <div style={{ position:"relative" }}>
+            <div className="tilt" data-tilt="9" style={{ position:"relative", borderRadius:7, filter:"drop-shadow(0 30px 40px rgba(0,0,0,0.55)) drop-shadow(0 0 30px rgba(232,52,122,0.12))" }}>
               {[["0%","auto","auto","0%"],["0%","auto","0%","auto"],["auto","0%","auto","0%"],["auto","0%","0%","auto"]].map(([t,b,r,l],i) => (
                 <div key={i} style={{ position:"absolute", zIndex:3, top:t==="0%" ? -5:"auto", bottom:b==="0%" ? -5:"auto", right:r==="0%" ? -5:"auto", left:l==="0%" ? -5:"auto", width:14, height:14, borderTop:t==="0%"?`2px solid ${C.accent}`:"none", borderBottom:b==="0%"?`2px solid ${C.accent}`:"none", borderRight:r==="0%"?`2px solid ${C.accent}`:"none", borderLeft:l==="0%"?`2px solid ${C.accent}`:"none" }} />
               ))}
@@ -773,7 +832,7 @@ export default function KenSilvaV4() {
                   { icon:"⬡", label:"COMMUNITY", val:"The most durable assets aren't products. They're the communities around them." },
                   { icon:"◻", label:"LONG GAME", val:"The CDL Championship in Canada started years before anyone saw the announcement." },
                 ].map(p => (
-                  <div key={p.label} className="hud-card" style={{ borderRadius:6, padding:"14px 16px" }}>
+                  <div key={p.label} className="hud-card tilt" data-tilt="4" style={{ borderRadius:6, padding:"14px 16px" }}>
                     <div style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
                       <span style={{ color:C.accent, fontSize:"1rem", flexShrink:0, marginTop:1 }}>{p.icon}</span>
                       <div>
@@ -796,7 +855,7 @@ export default function KenSilvaV4() {
           <div className="grid-services">
             {SERVICES.map((s,i) => (
               <FadeIn key={s.id} delay={i*0.1}>
-                <div className="hud-card" style={{ borderRadius:7, padding:"22px 20px", height:"100%" }}>
+                <div className="hud-card tilt" data-tilt="7" style={{ borderRadius:7, padding:"22px 20px", height:"100%" }}>
                   <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:12 }}>
                     <span style={{ fontFamily:"monospace", fontSize:"0.55rem", color:C.muted, letterSpacing:"0.16em" }}>{s.label}</span>
                     <span style={{ fontFamily:"monospace", fontSize:"2.2rem", color:`${C.accent}16`, lineHeight:1 }}>{s.id}</span>
@@ -820,7 +879,7 @@ export default function KenSilvaV4() {
           <div style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:24 }}>
             {MISSIONS.slice(0,4).map((m,i) => (
               <FadeIn key={m.id} delay={i*0.07}>
-                <div className="hud-card" style={{ borderRadius:6, borderLeft:`3px solid ${m.color}`, overflow:"hidden" }}>
+                <div className="hud-card tilt" data-tilt="2.5" style={{ borderRadius:6, borderLeft:`3px solid ${m.color}`, overflow:"hidden" }}>
                   <div style={{ padding:"12px 16px", display:"flex", gap:12, alignItems:"center" }}>
                     <div style={{ fontSize:"1.3rem", flexShrink:0 }}>{m.badge}</div>
                     <div style={{ flex:1, minWidth:0 }}>
@@ -852,7 +911,7 @@ export default function KenSilvaV4() {
             <div style={{ marginTop:40, paddingTop:32, borderTop:`1px solid ${C.rule}` }}>
               <HudLabel color={C.muted}>// INTELLECTUAL PROPERTIES DEVELOPED OR PRODUCED</HudLabel>
               <div style={{ display:"flex", flexWrap:"wrap", gap:7, marginTop:12 }}>
-                {["Toronto Ultra (Call of Duty League)","Toronto Defiant (Overwatch League)","Raptors Uprising GC (NBA 2K League)","Leafs Gaming League","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","Hearthstone Championship Tour","Capcom Pro Tour NA Last Chance Qualifier","Genesis Gaming Series","ChaPPie Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
+                {["Toronto Ultra (Call of Duty League)","Toronto Defiant (Overwatch League)","Raptors Uprising GC (NBA 2K League)","Leafs Gaming League","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","Hearthstone Championship Tour","Capcom Pro Tour NA Last Chance Qualifier","Genesis Gaming Series","CHAPPiE Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
                   <span key={ip} className="hud-card" style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.75rem", color:C.muted, padding:"5px 10px", borderRadius:3 }}>{ip}</span>
                 ))}
               </div>
@@ -873,7 +932,7 @@ export default function KenSilvaV4() {
           <FadeIn delay={0.15}>
             <div className="grid-clients">
               {CLIENTS.map(c => (
-                <div key={c} className="hud-card" style={{ borderRadius:5, padding:"11px 12px", display:"flex", alignItems:"center", justifyContent:"center", textAlign:"center", fontFamily:"monospace", fontWeight:700, fontSize:"0.64rem", letterSpacing:"0.1em", textTransform:"uppercase", color:C.muted }}>
+                <div key={c} className="hud-card tilt" data-tilt="10" style={{ borderRadius:5, padding:"11px 12px", display:"flex", alignItems:"center", justifyContent:"center", textAlign:"center", fontFamily:"monospace", fontWeight:700, fontSize:"0.64rem", letterSpacing:"0.1em", textTransform:"uppercase", color:C.muted }}>
                   {c}
                 </div>
               ))}
@@ -889,7 +948,7 @@ export default function KenSilvaV4() {
           <div className="grid-career">
             {CAREER.map((e,i) => (
               <FadeIn key={e.co} delay={i*0.07}>
-                <div className="hud-card" style={{ borderRadius:6, padding:"15px 16px", display:"flex", gap:12, alignItems:"flex-start" }}>
+                <div className="hud-card tilt" data-tilt="5" style={{ borderRadius:6, padding:"15px 16px", display:"flex", gap:12, alignItems:"flex-start" }}>
                   <div style={{ width:2, flexShrink:0, alignSelf:"stretch", background:C.accent, borderRadius:2 }} />
                   <div style={{ flex:1 }}>
                     <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:6, marginBottom:3, flexWrap:"wrap" }}>
