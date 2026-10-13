@@ -84,10 +84,10 @@ const MISSIONS = [
   },
   {
     id:"M-007", status:"COMPLETED", xp:"6,200",
-    title:"OAM Live — 2.2M Hours Watched",
+    title:"Toronto Ultra $100K Warzone Holiday Feast",
     client:"OverActive Media Group",
-    date:"2019–2021", badge:"📡",
-    detail:"Single 8-hour Warzone broadcast: 278K concurrent viewers, 21K peak CCV, 2.2M hours watched. Industry benchmarks for owned esports content.",
+    date:"Dec 2020", badge:"📡",
+    detail:"8-hour OAM Live production across two simultaneous livestreams — main gameplay and a YouTube leaderboard feed: 278K viewers, 21K peak concurrent, 2.2M hours watched. 30 creator trios, headlined by Gotaga, Vikkstar, Symfuhny, Swagg, and Aydan.",
     color:C.accent,
   },
   {
@@ -95,7 +95,7 @@ const MISSIONS = [
     title:"The Chappie Challenge — IAB MIXX Gold Award",
     client:"Sony Pictures Entertainment × ESL",
     date:"2015", badge:"🥇",
-    detail:"Branded gaming campaign with Twitch and Sony Pictures Entertainment, run March 2015 — also the first-ever tournament for 2K's Evolve. Won Gold in the Games category at the 2015 IAB MIXX Awards (Advertising Week, New York).",
+    detail:"Producer of the live show for ESL. Branded gaming campaign with Twitch and Sony Pictures Entertainment, run March 2015 — also the first-ever tournament for 2K's Evolve. Won Gold in the Games category at the 2015 IAB MIXX Awards (Advertising Week, New York).",
     color:C.green,
   },
   {
