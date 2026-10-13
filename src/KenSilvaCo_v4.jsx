@@ -35,11 +35,11 @@ const STATS = [
 // Mission log — achievements style
 const MISSIONS = [
   {
-    id:"M-001", status:"ACTIVE", xp:"12,000",
-    title:"CDL World Finals — Waterloo Region",
+    id:"M-001", status:"COMPLETED", xp:"12,000",
+    title:"CDL Championship — Waterloo Region",
     client:"WREC / Waterloo Regional Tourism Marketing Corp.",
-    date:"Jul 2025", badge:"👑",
-    detail:"First CDL World Championship ever held outside the United States. 20,000 fans. Millions of global viewers. Ecosystem strategy began years before the announcement.",
+    date:"Jun 2025", badge:"👑",
+    detail:"First Call of Duty League Championship ever held outside the United States. 20,000 fans. Millions of global viewers. Ecosystem strategy began years before the announcement.",
     color:C.accent,
   },
   {
@@ -47,7 +47,7 @@ const MISSIONS = [
     title:"Disguised Toast Creator Partnership",
     client:"Global Energy-Drink Brand (Canada)",
     date:"2024", badge:"⚡",
-    detail:"Marquee creator/YouTube partnership for a global energy-drink brand's Canadian gaming arm. 3.79M+ subscribers. 1.5B channel views. Forbes 30 Under 30. Esports Personality of the Year.",
+    detail:"Marquee creator/YouTube partnership for a global energy-drink brand's Canadian gaming arm. 3.79M+ subscribers. 1.5B channel views. Toast's accolades include Forbes 30 Under 30 and Esports Personality of the Year.",
     color:C.green,
   },
   {
@@ -55,7 +55,7 @@ const MISSIONS = [
     title:"Bell Esports Challenge at Fan Expo Canada",
     client:"Bell Canada × Fan Expo Canada",
     date:"2023–Present", badge:"🎯",
-    detail:"Multi-year exclusive programming agreement with Canada's largest pop culture convention. 135,000+ annual attendees. $60,000 prize pool. Now in its 3rd consecutive year.",
+    detail:"Multi-year exclusive programming agreement with Canada's largest pop culture convention. 135,000+ annual attendees. $60,000 prize pool. Running every year since 2023.",
     color:C.accent,
   },
   {
@@ -63,7 +63,7 @@ const MISSIONS = [
     title:"ESL North America — Build from Zero",
     client:"Turtle Entertainment GmbH (ESL)",
     date:"2014–2016", badge:"🏆",
-    detail:"Scaled division from zero to 5 studios, 120 staff, and eight-figure revenue. 300+ licensed productions annually.",
+    detail:"Scaled the division from zero to 5 studios, 120 staff, and eight-figure revenue. 300+ licensed productions annually.",
     color:C.green,
   },
   {
@@ -75,28 +75,36 @@ const MISSIONS = [
     color:C.accent,
   },
   {
-    id:"M-006", status:"COMPLETED", xp:"6,200",
+    id:"M-006", status:"COMPLETED", xp:"6,800",
+    title:"NBA 2K League — Inaugural Season",
+    client:"MediaXP × NBA 2K League",
+    date:"2018", badge:"🏀",
+    detail:"Producer on the NBA 2K League's inaugural season — live in-venue and Twitch broadcast production from the league's New York studio, alongside Defacto Entertainment and Dome Productions. The league's season-end broadcasts averaged ~300K unique viewers, more than double early-season levels.",
+    color:C.green,
+  },
+  {
+    id:"M-007", status:"COMPLETED", xp:"6,200",
     title:"OAM Live — 2.2M Hours Watched",
     client:"OverActive Media Group",
     date:"2019–2021", badge:"📡",
     detail:"Single 8-hour Warzone broadcast: 278K concurrent viewers, 21K peak CCV, 2.2M hours watched. Industry benchmarks for owned esports content.",
-    color:C.green,
-  },
-  {
-    id:"M-007", status:"COMPLETED", xp:"5,500",
-    title:"ChaPPie Challenge — IAB MIXX Gold Award",
-    client:"Sony Pictures Entertainment × ESL",
-    date:"2015", badge:"🥇",
-    detail:"Produced in partnership with Sony Pictures Entertainment. Awarded the Twitch IAB MIXX Gold Award for best-in-class branded content integration.",
     color:C.accent,
   },
   {
-    id:"M-008", status:"COMPLETED", xp:"4,800",
+    id:"M-008", status:"COMPLETED", xp:"5,500",
+    title:"CHAPPiE Challenge — IAB MIXX Gold Award",
+    client:"Sony Pictures Entertainment × ESL",
+    date:"2015", badge:"🥇",
+    detail:"Produced in partnership with Sony Pictures Entertainment. Awarded an IAB MIXX Gold Award (with Twitch) for best-in-class branded content integration.",
+    color:C.green,
+  },
+  {
+    id:"M-009", status:"COMPLETED", xp:"4,800",
     title:"ggCircuit — COVID Crisis BD",
     client:"ggCircuit (ggLeap Platform)",
     date:"2020–2021", badge:"🛡",
-    detail:"Led business development across ggLeap, ggRock, and ggCircuit platform suite when 98% of 800+ global venues were forced to close. Drove acquisition, retention, and pipeline through the AtHome pivot. Platform serves hundreds of locations and millions of players globally.",
-    color:C.green,
+    detail:"Led business development across the ggLeap, ggRock, and ggCircuit platform suite when 98% of 800+ global venues were forced to close. Drove acquisition, retention, and pipeline through the AtHome pivot. Platform serves hundreds of locations and millions of players globally.",
+    color:C.accent,
   },
 ];
 
@@ -119,9 +127,9 @@ const CLIENTS = [
 
 const CAREER = [
   { co:"Global Energy-Drink Brand", role:"Game & Esports Manager", date:"2023–Present", note:"Disguised Toast signing · Fan Expo exclusive" },
-  { co:"Ken Silva Co.", role:"Founder & Managing Director", date:"2021–Present", note:"Samsung · ggCircuit · Genesis Gaming · WREC / CDL World Finals" },
+  { co:"Ken Silva Co.", role:"Founder & Managing Director", date:"2021–Present", note:"Samsung · ggCircuit · Genesis Gaming · WREC / CDL Championship" },
   { co:"OverActive Media", role:"Director — OAM Live", date:"2019–2021", note:"Toronto Ultra · Toronto Defiant · Raptors Uprising GC · Leafs Gaming" },
-  { co:"MXP (Founded)", role:"Founder", date:"2014–2019", note:"Acquired by OverActive Media · Epic · Psyonix · MLSE · Bell" },
+  { co:"MediaXP", role:"Founder", date:"2014–2019", note:"Acquired by OverActive Media (2019) · Clients: NBA 2K League · Epic · Psyonix · MLSE · Bell" },
   { co:"ESL / Turtle Entertainment", role:"Operations Director, NA", date:"2014–2016", note:"Eight-figure revenue · 120 staff · IAB MIXX Gold Award" },
   { co:"Genesis Gaming LLC", role:"Strategic Consultant", date:"2012–Present", note:"$7.65M economic impact · Oakland 2020 · Destinations Intl verified" },
 ];
@@ -264,7 +272,7 @@ function PlayerProfileModal({ onClose }) {
                 I've spent over 15 years at the intersection of gaming, culture, and commerce — building brands, closing deals, and creating communities that outlast any single campaign.
               </p>
               <p style={{ fontSize:"0.88rem", lineHeight:1.85, color:C.muted, fontWeight:300, marginTop:10 }}>
-                My approach has always been simple: show up authentically, think long-term, and build things worth building. Whether that's a grassroots esports community in 2010 or the first CDL World Finals ever held in Canada in 2025 — the methodology is the same. Earn the community's trust first. Everything else follows.
+                My approach has always been simple: show up authentically, think long-term, and build things worth building. Whether that's a grassroots esports community in 2010 or the first Call of Duty League Championship ever held in Canada in 2025 — the methodology is the same. Earn the community's trust first. Everything else follows.
               </p>
               <p style={{ fontSize:"0.88rem", lineHeight:1.85, color:C.muted, fontWeight:300, marginTop:10 }}>
                 I'm a strategic partner, not just a consultant. I don't hand you a deck and disappear. I build with you — from the whiteboard to the world stage.
@@ -291,7 +299,7 @@ function PlayerProfileModal({ onClose }) {
 
             {/* Achievements count */}
             <div style={{ display:"flex", gap:12, flexWrap:"wrap", paddingTop:12, borderTop:`1px solid ${C.rule}` }}>
-              {[["8", "ACTIVE MISSIONS"],["3", "IAB/INDUSTRY AWARDS"],["4", "IPs FOUNDED"],["15+","YRS EXPERIENCE"]].map(([n,l]) => (
+              {[[String(MISSIONS.length), "MISSIONS LOGGED"],["3", "IAB/INDUSTRY AWARDS"],["4", "IPs FOUNDED"],["15+","YRS EXPERIENCE"]].map(([n,l]) => (
                 <div key={l} style={{ background:C.surfaceHigh, border:`1px solid ${C.rule}`, borderRadius:4, padding:"8px 14px", textAlign:"center" }}>
                   <div style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"1.4rem", color:C.accent, lineHeight:1 }}>{n}</div>
                   <div style={{ fontFamily:"monospace", fontSize:"0.5rem", fontWeight:700, letterSpacing:"0.12em", color:C.muted, marginTop:2 }}>{l}</div>
@@ -325,7 +333,7 @@ function MissionLogModal({ onClose }) {
             <div style={{ fontFamily:"monospace", fontSize:"0.6rem", color:C.muted, marginTop:8, display:"flex", gap:20 }}>
               <span>MISSIONS: <span style={{ color:C.white }}>{MISSIONS.length}</span></span>
               <span>TOTAL XP: <span style={{ color:C.accent }}>{totalXP.toLocaleString()}</span></span>
-              <span>COMPLETION: <span style={{ color:C.green }}>100%</span></span>
+              <span>ACTIVE: <span style={{ color:C.green }}>{MISSIONS.filter(m => m.status === "ACTIVE").length}</span></span>
             </div>
           </div>
           <button onClick={onClose} style={{ fontFamily:"monospace", fontSize:"0.7rem", color:C.muted, background:"none", border:`1px solid ${C.dim}`, cursor:"pointer", padding:"6px 14px", borderRadius:2, flexShrink:0, marginTop:20 }}>[ ESC ]</button>
@@ -520,7 +528,7 @@ export default function KenSilvaV4() {
     <div style={{ position:"fixed", inset:0, background:C.bg, display:"flex", flexDirection:"column", justifyContent:"center", padding:"clamp(24px,8vw,80px)", fontFamily:"monospace" }}>
       <div style={{ marginBottom:28 }}>
         <div style={{ width:52, height:52, borderRadius:8, background:C.accent, display:"flex", alignItems:"center", justifyContent:"center", fontSize:"1.4rem", fontWeight:900, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif", letterSpacing:"0.04em", marginBottom:20, boxShadow:`0 0 20px ${C.accent}55` }}>K</div>
-        <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, fontSize:"0.65rem", letterSpacing:"0.3em", textTransform:"uppercase", color:C.muted }}>KEN SILVA CORPORATION</div>
+        <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, fontSize:"0.65rem", letterSpacing:"0.3em", textTransform:"uppercase", color:C.muted }}>KEN SILVA CO.</div>
       </div>
       <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
         {BOOT_LINES.slice(0, bootLine).map((line, i) => (
@@ -668,9 +676,9 @@ export default function KenSilvaV4() {
             <div className="hero-headline" style={{ marginBottom:16 }}>
               <div style={{ fontFamily:"monospace", fontSize:"0.56rem", color:C.muted, letterSpacing:"0.2em", textTransform:"uppercase", marginBottom:8 }}>// PRIMARY DIRECTIVE</div>
               <h1 style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(2.4rem,6.5vw,5rem)", lineHeight:1.0, letterSpacing:"-0.02em", color:C.white, marginBottom:6 }}>
-                "It's dangerous<br />
+                “It’s dangerous<br />
                 to go alone!<br />
-                <em style={{ fontStyle:"italic", color:C.accent }}>Take this."</em>
+                <em style={{ fontStyle:"italic", color:C.accent }}>Take this.”</em>
               </h1>
               <div style={{ fontFamily:"monospace", fontSize:"0.57rem", color:C.muted, letterSpacing:"0.14em", marginTop:8 }}>— The Legend of Zelda, 1986</div>
             </div>
@@ -745,14 +753,14 @@ export default function KenSilvaV4() {
       {/* ── ABOUT ────────────────────────────────────────────────────────── */}
       <section id="about" className="section-pad" style={{ padding:"clamp(56px,10vw,112px) clamp(16px,4vw,52px)" }}>
         <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <SectionHeader label="about" title="Fifteen years." accent="Hundreds of millions in outcomes." />
+          <SectionHeader label="about" title="15+ years." accent="Hundreds of millions in outcomes." />
           <div className="grid-about">
             <FadeIn delay={0.1}>
               <p style={{ fontSize:"0.93rem", lineHeight:1.9, color:C.muted, fontWeight:300, marginBottom:16 }}>
-                I'm a senior gaming and esports executive currently serving as Game & Esports Manager at a global energy-drink brand, and Founder of Ken Silva Co. — a boutique consultancy at the intersection of strategy, community, and authentic storytelling.
+                I'm a senior gaming and esports leader currently serving as Game & Esports Manager at a global energy-drink brand, and Founder of Ken Silva Co. — a boutique consultancy at the intersection of strategy, community, and authentic storytelling.
               </p>
               <p style={{ fontSize:"0.93rem", lineHeight:1.9, color:C.muted, fontWeight:300, marginBottom:16 }}>
-                My career spans building and selling MXP, serving as a long-term strategic consultant to Genesis Gaming, scaling ESL North America from zero to eight figures, directing three of Canada's flagship esports franchises at OverActive Media, and landing the first CDL World Championship ever held outside the United States.
+                My career spans building and selling MediaXP, serving as a long-term strategic consultant to Genesis Gaming, scaling ESL North America from zero to eight figures, directing four of Canada's flagship esports franchises at OverActive Media, and landing the first Call of Duty League Championship ever held outside the United States.
               </p>
               <p style={{ fontSize:"0.93rem", lineHeight:1.9, color:C.muted, fontWeight:300 }}>
                 I believe communities don't follow brands — they follow people and ideas they believe in. That's always been the foundation. Strategy, authenticity, long-game thinking. The rest follows.
@@ -763,7 +771,7 @@ export default function KenSilvaV4() {
                 {[
                   { icon:"◈", label:"STRATEGY", val:"Long-range planning, IP development, go-to-market architecture." },
                   { icon:"⬡", label:"COMMUNITY", val:"The most durable assets aren't products. They're the communities around them." },
-                  { icon:"◻", label:"LONG GAME", val:"The CDL World Finals in Canada started years before anyone saw the announcement." },
+                  { icon:"◻", label:"LONG GAME", val:"The CDL Championship in Canada started years before anyone saw the announcement." },
                 ].map(p => (
                   <div key={p.label} className="hud-card" style={{ borderRadius:6, padding:"14px 16px" }}>
                     <div style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
@@ -806,7 +814,7 @@ export default function KenSilvaV4() {
       {/* ── WORK — teaser grid ────────────────────────────────────────────── */}
       <section id="work" className="section-pad" style={{ padding:"clamp(56px,10vw,112px) clamp(16px,4vw,52px)" }}>
         <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <SectionHeader label="mission_log" title="Mission" accent="log." sub="A partial record of verified impact. Click to view the full archive." />
+          <SectionHeader label="mission_log" title="Mission" accent="log." sub="A partial record of verified impact. Open the full log for every entry." />
 
           {/* Preview — top 4 missions */}
           <div style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:24 }}>
@@ -844,7 +852,7 @@ export default function KenSilvaV4() {
             <div style={{ marginTop:40, paddingTop:32, borderTop:`1px solid ${C.rule}` }}>
               <HudLabel color={C.muted}>// INTELLECTUAL PROPERTIES DEVELOPED OR PRODUCED</HudLabel>
               <div style={{ display:"flex", flexWrap:"wrap", gap:7, marginTop:12 }}>
-                {["Toronto Ultra (CDL)","Toronto Defiant (OWL)","Raptors Uprising GC","Leafs Gaming League","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","HCT","Capcom Pro Tour NA LCQ","Genesis Gaming Series","ChaPPie Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
+                {["Toronto Ultra (Call of Duty League)","Toronto Defiant (Overwatch League)","Raptors Uprising GC (NBA 2K League)","Leafs Gaming League","BlizzCon Hearthstone Stage","StarCraft II WCS","Heroes of the Dorm (ESPN)","Hearthstone Championship Tour","Capcom Pro Tour NA Last Chance Qualifier","Genesis Gaming Series","ChaPPie Challenge — IAB MIXX Gold","City Showdown"].map(ip => (
                   <span key={ip} className="hud-card" style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.75rem", color:C.muted, padding:"5px 10px", borderRadius:3 }}>{ip}</span>
                 ))}
               </div>
@@ -930,7 +938,7 @@ export default function KenSilvaV4() {
                 onMouseLeave={e => e.currentTarget.style.color=C.muted}>//{l}</button>
             ))}
           </div>
-          <span style={{ fontFamily:"monospace", fontSize:"0.52rem", letterSpacing:"0.1em", textTransform:"uppercase", color:`${C.muted}44` }}>KENSILVACO.COM</span>
+          <span style={{ fontFamily:"monospace", fontSize:"0.52rem", letterSpacing:"0.1em", textTransform:"uppercase", color:`${C.muted}44` }}>KENSILVA.CA</span>
         </div>
       </footer>
     </div>
