@@ -207,6 +207,27 @@ function SectionHeader({ label, title, accent, sub }) {
   );
 }
 
+// ── Animated XP Skill Bar ─────────────────────────────────────────────────────
+function AnimatedXPBar({ name, level }) {
+  const ref = useRef();
+  const vis = useInView(ref, 0.1);
+  return (
+    <div ref={ref} style={{ marginBottom:18 }}>
+      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:6 }}>
+        <span style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.83rem", color:C.text, fontWeight:400 }}>{name}</span>
+        <span style={{ fontFamily:"monospace", fontSize:"0.57rem", fontWeight:700, color:C.accent, letterSpacing:"0.08em" }}>{level} XP</span>
+      </div>
+      <div style={{ height:3, background:C.surface, borderRadius:2, overflow:"hidden", position:"relative" }}>
+        <div style={{ position:"absolute", left:0, top:0, height:"100%", borderRadius:2,
+          background:`linear-gradient(90deg, ${C.accent}, #FF5A8A)`,
+          width: vis ? `${level}%` : "0%",
+          transition:"width 1.2s cubic-bezier(0.4,0,0.2,1) 0.15s",
+          boxShadow:`0 0 10px ${C.accent}66` }} />
+      </div>
+    </div>
+  );
+}
+
 // ── Player Profile Modal ───────────────────────────────────────────────────────
 function PlayerProfileModal({ onClose }) {
   return (
@@ -489,6 +510,8 @@ export default function KenSilvaV4() {
   const [bootLine, setBootLine] = useState(0);
   const [showProfile, setShowProfile] = useState(false);
   const [showMissions, setShowMissions] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+  const [activeSection, setActiveSection] = useState("hero");
 
   const BOOT_LINES = [
     "> KSCO_OS v4.0 initializing...",
@@ -505,7 +528,32 @@ export default function KenSilvaV4() {
     fontLink.rel = "stylesheet";
     fontLink.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap";
     document.head.appendChild(fontLink);
-    window.addEventListener("scroll", () => setScrolled(window.scrollY > 40), { passive:true });
+
+    // SEO + Open Graph
+    const metas = [
+      { name:"description", content:"Ken Silva — Senior gaming & esports leader. 15+ years building global partnerships, live events, and brands at the intersection of gaming, culture, and commerce." },
+      { property:"og:title", content:"Ken Silva Co. — Gaming & Esports Strategy" },
+      { property:"og:description", content:"Boutique consultancy delivering business strategy, partnerships, and marketing for gaming, esports, sports, and digital media. CDL Championship. ESL. OverActive Media." },
+      { property:"og:type", content:"website" },
+      { property:"og:url", content:"https://kensilva.ca" },
+      { name:"twitter:card", content:"summary_large_image" },
+      { name:"twitter:title", content:"Ken Silva Co. — Gaming & Esports Strategy" },
+      { name:"twitter:description", content:"15+ years at the intersection of gaming, culture, and commerce. Strategy · Partnerships · Community." },
+    ];
+    metas.forEach(attrs => {
+      const el = document.createElement("meta");
+      Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+      document.head.appendChild(el);
+    });
+    document.title = "Ken Silva Co. — Gaming & Esports Strategy";
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0) setScrollPct(Math.round((window.scrollY / h) * 1000) / 10);
+    };
+    window.addEventListener("scroll", onScroll, { passive:true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // 3D tilt for any .tilt element — mouse only, skipped for reduced motion
@@ -543,6 +591,21 @@ export default function KenSilvaV4() {
       return () => clearTimeout(t);
     }
   }, [bootLine]);
+
+  // Active section tracker
+  useEffect(() => {
+    if (booting) return;
+    const els = NAV_IDS.map(id => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter(e => e.isIntersecting);
+        if (vis.length) setActiveSection(vis.sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0].target.id);
+      },
+      { threshold: 0.3 }
+    );
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, [booting]);
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior:"smooth" });
@@ -669,6 +732,12 @@ export default function KenSilvaV4() {
       {showProfile && <PlayerProfileModal onClose={() => setShowProfile(false)} />}
       {showMissions && <MissionLogModal onClose={() => setShowMissions(false)} />}
 
+      {/* Scroll progress bar */}
+      <div style={{ position:"fixed", top:0, left:0, height:2, zIndex:1002, pointerEvents:"none",
+        background:`linear-gradient(90deg, ${C.accent} 0%, #FF5A8A 60%, ${C.green} 100%)`,
+        width:`${scrollPct}%`, transition:"width 0.08s linear",
+        boxShadow:`0 0 8px ${C.accent}88` }} />
+
       {/* ── NAV ──────────────────────────────────────────────────────────── */}
       <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:1000, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 clamp(16px,4vw,52px)", height:58, background: scrolled||menuOpen ? "rgba(3,8,15,0.97)":"transparent", backdropFilter: scrolled||menuOpen ? "blur(20px)":"none", borderBottom: scrolled ? `1px solid ${C.rule}`:"1px solid transparent", transition:"all 0.3s" }}>
         <button onClick={() => scrollTo("hero")} style={{ background:"none", border:"none", cursor:"pointer", display:"flex", alignItems:"center", gap:9 }}>
@@ -676,11 +745,16 @@ export default function KenSilvaV4() {
           <span style={{ fontFamily:"monospace", fontWeight:700, fontSize:"0.65rem", letterSpacing:"0.22em", textTransform:"uppercase", color:C.white }}>KEN SILVA CO.</span>
         </button>
         <div className="nav-desktop" style={{ gap:24, alignItems:"center" }}>
-          {NAV.map((l,i) => (
-            <button key={l} className="nav-link" onClick={() => scrollTo(NAV_IDS[i])}>
-              <span style={{ color:C.accent, marginRight:3 }}>//</span>{l}
-            </button>
-          ))}
+          {NAV.map((l,i) => {
+            const isActive = activeSection === NAV_IDS[i];
+            return (
+              <button key={l} className="nav-link" onClick={() => scrollTo(NAV_IDS[i])}
+                style={{ color: isActive ? C.white : undefined }}>
+                <span style={{ color: isActive ? C.accent : `${C.accent}55`, marginRight:3 }}>//</span>{l}
+                {isActive && <span style={{ display:"inline-block", width:4, height:4, borderRadius:"50%", background:C.accent, marginLeft:5, verticalAlign:"middle", boxShadow:`0 0 6px ${C.accent}` }} />}
+              </button>
+            );
+          })}
           <button className="ks-btn" onClick={() => scrollTo("contact")} style={{ background:"transparent", color:C.accent, padding:"7px 18px", border:`1px solid ${C.accentBorder}`, borderRadius:2 }}
             onMouseEnter={e => { e.currentTarget.style.background=C.accent; e.currentTarget.style.color="#fff"; }}
             onMouseLeave={e => { e.currentTarget.style.background="transparent"; e.currentTarget.style.color=C.accent; }}>
@@ -845,6 +919,27 @@ export default function KenSilvaV4() {
               </div>
             </FadeIn>
           </div>
+        </div>
+      </section>
+
+      {/* ── SKILLS — XP Bar Grid ─────────────────────────────────────────── */}
+      <section className="section-pad" style={{ padding:"clamp(44px,8vw,80px) clamp(16px,4vw,52px)", borderTop:`1px solid ${C.rule}` }}>
+        <div style={{ maxWidth:1200, margin:"0 auto" }}>
+          <FadeIn>
+            <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:28 }}>
+              <span style={{ fontFamily:"monospace", fontSize:"0.58rem", color:C.muted, letterSpacing:"0.2em" }}>/SKILL_TREE/</span>
+              <div style={{ flex:1, height:1, background:`linear-gradient(90deg, ${C.accent}44, transparent)` }} />
+              <span style={{ fontFamily:"monospace", fontSize:"0.58rem", color:C.muted }}>SYS_OK</span>
+            </div>
+            <h2 style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(1.9rem,4vw,2.9rem)", lineHeight:1.05, color:C.white, marginBottom:32 }}>
+              Core <em style={{ fontStyle:"italic", color:C.accent }}>capabilities.</em>
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(320px, 1fr))", gap:"4px 56px" }}>
+              {SKILLS.map(s => <AnimatedXPBar key={s.name} name={s.name} level={s.level} />)}
+            </div>
+          </FadeIn>
         </div>
       </section>
 
