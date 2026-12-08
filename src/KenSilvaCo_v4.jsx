@@ -207,6 +207,100 @@ function SectionHeader({ label, title, accent, sub }) {
   );
 }
 
+// ── Count-Up Stat ─────────────────────────────────────────────────────────────
+function CountUpStat({ val, label, unit }) {
+  const ref = useRef();
+  const vis = useInView(ref, 0.05);
+  const [displayed, setDisplayed] = useState("0");
+
+  useEffect(() => {
+    if (!vis) return;
+
+    // "8-FIG" — char-by-char reveal
+    if (val === "8-FIG") {
+      let i = 1;
+      const id = setInterval(() => {
+        setDisplayed(val.slice(0, i));
+        i++;
+        if (i > val.length) clearInterval(id);
+      }, 140);
+      return () => clearInterval(id);
+    }
+
+    // "15+" → num=15, suffix="+"  |  "120" → num=120, suffix=""  |  "20K" → num=20, suffix="K"
+    const m = val.match(/^(\d+)(.*)$/);
+    if (!m) { setDisplayed(val); return; }
+    const target = parseInt(m[1], 10);
+    const suffix = m[2];
+    const steps = 55;
+    const duration = 1400;
+    let step = 0;
+
+    const id = setInterval(() => {
+      step++;
+      const t = step / steps;
+      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+      const current = Math.round(eased * target);
+      setDisplayed(step >= steps ? val : `${current}${suffix}`);
+      if (step >= steps) clearInterval(id);
+    }, duration / steps);
+
+    return () => clearInterval(id);
+  }, [vis]);
+
+  return (
+    <div ref={ref}>
+      <div className="stat-val" style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(1.3rem,3vw,1.9rem)", color:C.accent, lineHeight:1 }}>{displayed}</div>
+      <div style={{ fontFamily:"monospace", fontSize:"0.52rem", fontWeight:700, letterSpacing:"0.18em", textTransform:"uppercase", color:C.muted, marginTop:3 }}>{unit}</div>
+      <div style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.7rem", color:`${C.muted}88`, marginTop:1 }}>{label}</div>
+    </div>
+  );
+}
+
+// ── Hero Typewriter ────────────────────────────────────────────────────────────
+function HeroTypewriter({ booting }) {
+  const NORMAL = `"It's dangerous\nto go alone!\n`;
+  const ACCENT_TEXT = `Take this."`;
+  const FULL = NORMAL + ACCENT_TEXT;
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    if (booting) { setIdx(0); return; }
+    let intervalId;
+    const timeoutId = setTimeout(() => {
+      let i = 0;
+      intervalId = setInterval(() => {
+        i++;
+        setIdx(i);
+        if (i >= FULL.length) clearInterval(intervalId);
+      }, 36);
+    }, 280);
+    return () => { clearTimeout(timeoutId); clearInterval(intervalId); };
+  }, [booting]);
+
+  const cursor = (
+    <span style={{ display:"inline-block", width:"0.055em", height:"0.82em", background:C.accent,
+      marginLeft:3, verticalAlign:"text-bottom", animation:"blink 0.7s step-end infinite",
+      boxShadow:`0 0 6px ${C.accent}` }} />
+  );
+
+  if (!idx) return cursor;
+
+  const typing = idx < FULL.length;
+  const shownNormal = FULL.slice(0, Math.min(idx, NORMAL.length));
+  const shownAccent = idx > NORMAL.length ? FULL.slice(NORMAL.length, idx) : "";
+
+  return (
+    <>
+      {shownNormal.split("\n").map((line, i, arr) => (
+        <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+      ))}
+      {shownAccent && <em style={{ fontStyle:"italic", color:C.accent }}>{shownAccent}</em>}
+      {typing && cursor}
+    </>
+  );
+}
+
 // ── Animated XP Skill Bar ─────────────────────────────────────────────────────
 function AnimatedXPBar({ name, level }) {
   const ref = useRef();
@@ -642,6 +736,7 @@ export default function KenSilvaV4() {
         @keyframes fadeSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
         @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
         .ks-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border:none;outline:none;}
         .hud-card{background:${C.surface};border:1px solid ${C.rule};transition:border-color 0.2s,background 0.2s;position:relative;overflow:hidden;}
         .hud-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,${C.accent}44,transparent);opacity:0;transition:opacity 0.2s;}
@@ -809,9 +904,7 @@ export default function KenSilvaV4() {
             <div className="hero-headline" style={{ marginBottom:16 }}>
               <div style={{ fontFamily:"monospace", fontSize:"0.56rem", color:C.muted, letterSpacing:"0.2em", textTransform:"uppercase", marginBottom:8 }}>// PRIMARY DIRECTIVE</div>
               <h1 className="hero-h1" style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(2.4rem,6.5vw,5rem)", lineHeight:1.0, letterSpacing:"-0.02em", color:C.white, marginBottom:6 }}>
-                “It’s dangerous<br />
-                to go alone!<br />
-                <em style={{ fontStyle:"italic", color:C.accent }}>Take this.”</em>
+                <HeroTypewriter booting={booting} />
               </h1>
               <div style={{ fontFamily:"monospace", fontSize:"0.57rem", color:C.muted, letterSpacing:"0.14em", marginTop:8 }}>— The Legend of Zelda, 1986</div>
             </div>
@@ -835,13 +928,7 @@ export default function KenSilvaV4() {
 
             {/* Stats */}
             <div className="stats-row" style={{ marginTop:44, paddingTop:28, borderTop:`1px solid ${C.rule}` }}>
-              {STATS.map(s => (
-                <div key={s.label}>
-                  <div className="stat-val" style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(1.3rem,3vw,1.9rem)", color:C.accent, lineHeight:1 }}>{s.val}</div>
-                  <div style={{ fontFamily:"monospace", fontSize:"0.52rem", fontWeight:700, letterSpacing:"0.18em", textTransform:"uppercase", color:C.muted, marginTop:3 }}>{s.unit}</div>
-                  <div style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.7rem", color:`${C.muted}88`, marginTop:1 }}>{s.label}</div>
-                </div>
-              ))}
+              {STATS.map(s => <CountUpStat key={s.label} {...s} />)}
             </div>
             <a href="#contact" className="stats-prompt" style={{ display:"inline-flex", alignItems:"center", gap:6, marginTop:18, fontFamily:"monospace", fontSize:"0.62rem", letterSpacing:"0.1em", textTransform:"uppercase", color:C.accent, textDecoration:"none", borderBottom:`1px solid ${C.accent}55`, paddingBottom:2 }}>
               › The brands behind these numbers — let's talk
