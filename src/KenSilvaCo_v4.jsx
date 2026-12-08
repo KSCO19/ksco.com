@@ -606,6 +606,7 @@ export default function KenSilvaV4() {
   const [showMissions, setShowMissions] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [activeSection, setActiveSection] = useState("hero");
+  const [konamiActive, setKonamiActive] = useState(false);
 
   const BOOT_LINES = [
     "> KSCO_OS v4.0 initializing...",
@@ -676,6 +677,26 @@ export default function KenSilvaV4() {
     return () => { document.removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); };
   }, []);
 
+  // Konami code: ↑↑↓↓←→←→BA
+  useEffect(() => {
+    const SEQ = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+    let pos = 0;
+    const onKey = e => {
+      if (e.key === SEQ[pos]) {
+        pos++;
+        if (pos === SEQ.length) {
+          pos = 0;
+          setKonamiActive(true);
+          setTimeout(() => setKonamiActive(false), 6000);
+        }
+      } else {
+        pos = e.key === SEQ[0] ? 1 : 0;
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   useEffect(() => {
     if (bootLine < BOOT_LINES.length) {
       const t = setTimeout(() => setBootLine(b => b + 1), bootLine === 0 ? 200 : 360);
@@ -737,6 +758,15 @@ export default function KenSilvaV4() {
         @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
         @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+        @keyframes glitch-clip{0%,100%{clip-path:inset(40% 0 50% 0)}20%{clip-path:inset(10% 0 70% 0)}40%{clip-path:inset(80% 0 5% 0)}60%{clip-path:inset(25% 0 55% 0)}80%{clip-path:inset(60% 0 20% 0)}}
+        @keyframes glitch-shift{0%,100%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,2px)}}
+        @keyframes achieve-in{0%{opacity:0;transform:translate(-50%,-50%) scale(0.85) translateY(20px)}60%{transform:translate(-50%,-50%) scale(1.03) translateY(0)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) translateY(0)}}
+        @keyframes achieve-flash{0%,100%{opacity:0}10%,90%{opacity:1}}
+        @keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+        .hero-h1.glitching::before,.hero-h1.glitching::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;}
+        .hero-h1.glitching::before{color:${C.accent};animation:glitch-clip 0.3s steps(1) infinite,glitch-shift 0.3s steps(1) infinite;text-shadow:-2px 0 rgba(0,255,136,0.7);}
+        .hero-h1.glitching::after{color:#00cfff;animation:glitch-clip 0.3s steps(1) infinite reverse,glitch-shift 0.3s steps(1) infinite reverse;text-shadow:2px 0 rgba(232,52,122,0.7);animation-delay:0.05s;}
+        .hero-h1{position:relative;}
         .ks-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border:none;outline:none;}
         .hud-card{background:${C.surface};border:1px solid ${C.rule};transition:border-color 0.2s,background 0.2s;position:relative;overflow:hidden;}
         .hud-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,${C.accent}44,transparent);opacity:0;transition:opacity 0.2s;}
@@ -827,6 +857,46 @@ export default function KenSilvaV4() {
       {showProfile && <PlayerProfileModal onClose={() => setShowProfile(false)} />}
       {showMissions && <MissionLogModal onClose={() => setShowMissions(false)} />}
 
+      {/* Konami code Easter egg overlay */}
+      {konamiActive && (
+        <div style={{ position:"fixed", inset:0, zIndex:9999, pointerEvents:"none" }}>
+          {/* Screen flash */}
+          <div style={{ position:"absolute", inset:0, background:`${C.accent}18`, animation:"achieve-flash 6s ease forwards" }} />
+          {/* Scanline sweep */}
+          <div style={{ position:"absolute", left:0, right:0, height:"30%", background:`linear-gradient(to bottom, transparent, ${C.accent}08, transparent)`, animation:"scanline 1.2s linear 3", pointerEvents:"none" }} />
+          {/* Achievement card */}
+          <div style={{
+            position:"absolute", top:"50%", left:"50%",
+            animation:"achieve-in 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards",
+            background:C.bgAlt, border:`1px solid ${C.accent}`, borderRadius:8,
+            padding:"32px 40px", maxWidth:480, width:"90vw",
+            boxShadow:`0 0 60px ${C.accent}44, 0 0 120px ${C.accent}22, inset 0 1px 0 rgba(255,255,255,0.08)`,
+            fontFamily:"monospace",
+          }}>
+            {/* Corner accents */}
+            {[["top","left"],["top","right"],["bottom","left"],["bottom","right"]].map(([v,h]) => (
+              <div key={v+h} style={{ position:"absolute", [v]:-1, [h]:-1, width:14, height:14,
+                borderTop: v==="top" ? `2px solid ${C.accent}` : "none",
+                borderBottom: v==="bottom" ? `2px solid ${C.accent}` : "none",
+                borderLeft: h==="left" ? `2px solid ${C.accent}` : "none",
+                borderRight: h==="right" ? `2px solid ${C.accent}` : "none",
+              }} />
+            ))}
+            <div style={{ fontSize:"0.5rem", color:C.muted, letterSpacing:"0.25em", textTransform:"uppercase", marginBottom:12 }}>// ACHIEVEMENT UNLOCKED</div>
+            <div style={{ fontSize:"1.5rem", color:C.accent, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", marginBottom:4 }}>POWER USER</div>
+            <div style={{ fontSize:"0.65rem", color:C.green, letterSpacing:"0.1em", marginBottom:20 }}>+15,000 XP — INSIDER CLEARANCE GRANTED</div>
+            <div style={{ fontSize:"0.68rem", lineHeight:1.7, color:C.muted, borderTop:`1px solid ${C.rule}`, paddingTop:16 }}>
+              <span style={{ color:C.accent }}>{">"}</span> CLASSIFIED RECORD DECRYPTED<br />
+              <span style={{ color:C.muted }}>{">"}</span> 15 yrs. 8-fig revenue. 20K fans. 120 staff.<br />
+              <span style={{ color:C.muted }}>{">"}</span> Built Canada's esports infrastructure before<br />
+              {"  "}it had a name or a budget.<br />
+              <span style={{ color:C.green, marginTop:8, display:"block" }}>{">"}</span>
+              <span style={{ color:C.green }}>  You pressed the right buttons.</span>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Scroll progress bar */}
       <div style={{ position:"fixed", top:0, left:0, height:2, zIndex:1002, pointerEvents:"none",
         background:`linear-gradient(90deg, ${C.accent} 0%, #FF5A8A 60%, ${C.green} 100%)`,
@@ -903,7 +973,7 @@ export default function KenSilvaV4() {
             {/* Zelda quote */}
             <div className="hero-headline" style={{ marginBottom:16 }}>
               <div style={{ fontFamily:"monospace", fontSize:"0.56rem", color:C.muted, letterSpacing:"0.2em", textTransform:"uppercase", marginBottom:8 }}>// PRIMARY DIRECTIVE</div>
-              <h1 className="hero-h1" style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(2.4rem,6.5vw,5rem)", lineHeight:1.0, letterSpacing:"-0.02em", color:C.white, marginBottom:6 }}>
+              <h1 className={`hero-h1${konamiActive ? " glitching" : ""}`} style={{ fontFamily:"'Cormorant Garamond',serif", fontWeight:700, fontSize:"clamp(2.4rem,6.5vw,5rem)", lineHeight:1.0, letterSpacing:"-0.02em", color:C.white, marginBottom:6 }}>
                 <HeroTypewriter booting={booting} />
               </h1>
               <div style={{ fontFamily:"monospace", fontSize:"0.57rem", color:C.muted, letterSpacing:"0.14em", marginTop:8 }}>— The Legend of Zelda, 1986</div>
